@@ -1388,7 +1388,7 @@ namespace slskd.Transfers.Downloads
                                     {
                                         Access = System.IO.FileAccess.Write,
                                         Mode = shouldResume ? System.IO.FileMode.Append : System.IO.FileMode.Create,
-                                        Share = System.IO.FileShare.None, // exclusive access for the duration of the download
+                                        Share = System.IO.FileShare.Read, // others may read the file while it downloads (Aura Engine plays it as it grows); only this process writes
                                         UnixCreateMode = unixFileMode,
                                     })),
                             size: transfer.Size,

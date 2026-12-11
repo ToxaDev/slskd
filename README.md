@@ -1,3 +1,10 @@
+> **This is the slskd build for [Aura Engine](https://github.com/ToxaDev/aura-engine).**
+> It differs from the official [slskd](https://github.com/slskd/slskd) in one line only: a file that is still downloading
+> is opened so that other programs may read it (`FileShare.Read` instead of `FileShare.None` in
+> `src/slskd/Transfers/Downloads/DownloadService.cs`), so a player can play it as it grows. Only slskd writes it.
+> Releases are built from the `aura` branch by `.github/workflows/aura-release.yml`. Licensed under AGPL-3.0, as the original.
+> All credit for slskd goes to its authors: https://github.com/slskd/slskd
+
 # slskd
 
 [![Build](https://img.shields.io/github/actions/workflow/status/slskd/slskd/ci.yml?branch=master&logo=github)](https://github.com/slskd/slskd/actions/workflows/ci.yml)

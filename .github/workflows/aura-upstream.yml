@@ -1,0 +1,37 @@
+# Once a week (and by hand): is there an official slskd release newer than the
+# one the aura branch stands on? Then open an issue here to move the patch.
+# It pushes nothing.
+name: Aura upstream check
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: aura
+          fetch-depth: 0
+
+      - name: Compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --tags https://github.com/slskd/slskd.git
+          ours=$(git describe --tags --abbrev=0 --exclude '*-aura*' aura)
+          latest=$(gh release view -R slskd/slskd --json tagName --jq .tagName)
+          echo "aura stands on $ours, the latest slskd is $latest"
+          if [ "$ours" = "$latest" ]; then exit 0; fi
+          newest=$(printf '%s\n%s\n' "$ours" "$latest" | sort -V | tail -n1)
+          if [ "$newest" != "$latest" ]; then exit 0; fi
+          title="New slskd $latest: move the aura patch"
+          if gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[].number' | grep -q .; then exit 0; fi
+          gh issue create -R "$GITHUB_REPOSITORY" --title "$title" \
+            --body "slskd $latest is out; the aura branch stands on $ours. Changes: https://github.com/slskd/slskd/compare/$ours...$latest. Release notes: https://github.com/slskd/slskd/releases/tag/$latest. Move the one-line patch onto $latest and tag $latest-aura.1."
