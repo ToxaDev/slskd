@@ -234,6 +234,12 @@
 #       transfer: 262144
 #       write_queue: 250
 #     mtu: 1500
+#     limits:
+#       pending_inbound: 64
+#       close_search_connections: true
+#       indirect_concurrent: 16
+#       indirect_per_second: 20
+#       indirect_queue_timeout: 3000
 #     proxy:
 #       enabled: false
 #       address: ~

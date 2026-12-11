@@ -1828,6 +1828,12 @@ namespace slskd
                 public ProxyOptions Proxy { get; init; } = new ProxyOptions();
 
                 /// <summary>
+                ///     Gets limits for short-lived peer connections (search responses), to keep home routers alive.
+                /// </summary>
+                [Validate]
+                public LimitsOptions Limits { get; init; } = new LimitsOptions();
+
+                /// <summary>
                 ///     Gets the MTU to use for the server connection, or null to use the OS default.
                 /// </summary>
                 [Argument(default, "slsk-server-mtu")]
@@ -1836,6 +1842,67 @@ namespace slskd
                 [Range(576, 65535)]
                 [RequiresReconnect]
                 public int? Mtu { get; init; } = null;
+
+                /// <summary>
+                ///     Limits for short-lived peer connections. Every peer with a match for a search connects to deliver its
+                ///     response; a popular search brings hundreds of connections within seconds, which can overflow the
+                ///     connection table of a home router. Transfers, browsing and distributed connections are not limited.
+                /// </summary>
+                public class LimitsOptions
+                {
+                    /// <summary>
+                    ///     Gets the maximum number of live inbound peer connections that are not yet useful (not yet identified,
+                    ///     or carrying nothing but search responses). Over the limit, connections are reset at once.
+                    /// </summary>
+                    [Argument(default, "slsk-max-pending-inbound")]
+                    [EnvironmentVariable("SLSK_MAX_PENDING_INBOUND")]
+                    [Description("maximum live inbound peer connections not yet useful (0 = unlimited)")]
+                    [Range(0, int.MaxValue)]
+                    [RequiresRestart]
+                    public int PendingInbound { get; init; } = 64;
+
+                    /// <summary>
+                    ///     Gets a value indicating whether a peer connection that only delivered a search response is reset
+                    ///     right after the response instead of being kept open.
+                    /// </summary>
+                    [Argument(default, "slsk-close-search-connections")]
+                    [EnvironmentVariable("SLSK_CLOSE_SEARCH_CONNECTIONS")]
+                    [Description("reset peer connections that only delivered a search response")]
+                    [RequiresRestart]
+                    public bool CloseSearchConnections { get; init; } = true;
+
+                    /// <summary>
+                    ///     Gets the maximum number of indirect peer connections (requested through the server) being
+                    ///     established at once.
+                    /// </summary>
+                    [Argument(default, "slsk-max-indirect-concurrent")]
+                    [EnvironmentVariable("SLSK_MAX_INDIRECT_CONCURRENT")]
+                    [Description("maximum indirect peer connections being established at once (0 = unlimited)")]
+                    [Range(0, int.MaxValue)]
+                    [RequiresRestart]
+                    public int IndirectConcurrent { get; init; } = 16;
+
+                    /// <summary>
+                    ///     Gets the maximum number of indirect peer connections started per second.
+                    /// </summary>
+                    [Argument(default, "slsk-max-indirect-per-second")]
+                    [EnvironmentVariable("SLSK_MAX_INDIRECT_PER_SECOND")]
+                    [Description("maximum indirect peer connections started per second (0 = unlimited)")]
+                    [Range(0, int.MaxValue)]
+                    [RequiresRestart]
+                    public int IndirectPerSecond { get; init; } = 20;
+
+                    /// <summary>
+                    ///     Gets the time, in milliseconds, an indirect connection over the limits may wait while a search
+                    ///     still accepts responses; when none does, it is dropped at once.
+                    /// </summary>
+                    [Argument(default, "slsk-indirect-queue-timeout")]
+                    [EnvironmentVariable("SLSK_INDIRECT_QUEUE_TIMEOUT")]
+                    [Description("time an indirect peer connection over the limits may wait, in milliseconds")]
+                    [Range(0, 60000)]
+                    [RequiresRestart]
+                    public int IndirectQueueTimeout { get; init; } = 3000;
+                }
 
                 /// <summary>
                 ///     Connection buffer options.

@@ -724,7 +724,13 @@ namespace slskd
                         maximumConcurrentDownloads: OptionsAtStartup.Transfers.Download.Slots,
                         minimumDiagnosticLevel: OptionsAtStartup.Soulseek.DiagnosticLevel.ToEnum<Soulseek.Diagnostics.DiagnosticLevel>(),
                         maximumConcurrentSearches: 2,
-                        raiseEventsAsynchronously: true)));
+                        raiseEventsAsynchronously: true,
+                        connectionLimitOptions: new ConnectionLimitOptions(
+                            maximumPendingInboundConnections: OptionsAtStartup.Soulseek.Connection.Limits.PendingInbound,
+                            closeSearchResponseConnections: OptionsAtStartup.Soulseek.Connection.Limits.CloseSearchConnections,
+                            maximumConcurrentIndirectConnections: OptionsAtStartup.Soulseek.Connection.Limits.IndirectConcurrent,
+                            maximumIndirectConnectionsPerSecond: OptionsAtStartup.Soulseek.Connection.Limits.IndirectPerSecond,
+                            indirectConnectionQueueTimeout: OptionsAtStartup.Soulseek.Connection.Limits.IndirectQueueTimeout))));
 
             // add the core application service to DI as well as a hosted service so that other services can
             // access instance methods

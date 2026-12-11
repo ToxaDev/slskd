@@ -70,7 +70,6 @@
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
     <PackageReference Include="Serilog.Sinks.Grafana.Loki" Version="9.0.1" />
     <PackageReference Include="Serilog.Sinks.Http" Version="9.2.1" />
-    <PackageReference Include="Soulseek" Version="10.0.2" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -80,5 +79,10 @@
     <PackageReference Include="Utility.CommandLine.Arguments" Version="6.0.0" />
     <PackageReference Include="Utility.EnvironmentVariables" Version="1.0.5" />
     <PackageReference Include="YamlDotNet" Version="18.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Aura Engine build: Soulseek.NET 10.0.2 with connection limits, checked out next to this repository
+         (Soulseek.NET, branch aura/conn-limits). -->
+    <ProjectReference Include="..\..\..\Soulseek.NET\src\Soulseek.csproj" />
   </ItemGroup>
 </Project>
