@@ -14,6 +14,7 @@ permissions:
 
 env:
   DOTNET_VERSION: '10'
+  SOULSEEK_REF: '10.0.2-aura.1'
 
 jobs:
   web:
@@ -26,6 +27,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # Soulseek.NET with connection limits, where src/slskd/slskd.csproj looks for it.
+      - uses: actions/checkout@v4
+        with:
+          repository: ToxaDev/Soulseek.NET
+          ref: ${{ env.SOULSEEK_REF }}
+          path: _soulseek
+      - run: mv _soulseek ../Soulseek.NET
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -62,6 +71,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # Soulseek.NET with connection limits, where src/slskd/slskd.csproj looks for it.
+      - uses: actions/checkout@v4
+        with:
+          repository: ToxaDev/Soulseek.NET
+          ref: ${{ env.SOULSEEK_REF }}
+          path: _soulseek
+      - run: mv _soulseek ../Soulseek.NET
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -106,6 +123,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.web.outputs.tag }}
+          SOULSEEK_REF: ${{ env.SOULSEEK_REF }}
         run: |
           gh release create "$TAG" out/*.zip out/SHA256SUMS -R "$GITHUB_REPOSITORY" --title "$TAG" \
-            --notes "slskd ${TAG%%-aura*} for Aura Engine: the official release with one change, a downloading file may be read by other programs (FileShare.Read). Source: the aura branch at this tag. AGPL-3.0, as the original: https://github.com/slskd/slskd"
+            --notes "slskd ${TAG%%-aura*} for Aura Engine: the official release with two changes: a downloading file may be read by other programs (FileShare.Read), and Soulseek.NET limits peer connections so searches do not overflow a home router (soulseek.connection.limits.*). Source: the aura branch at this tag, and https://github.com/ToxaDev/Soulseek.NET at ${SOULSEEK_REF}. AGPL-3.0 and GPL-3.0, as the originals: https://github.com/slskd/slskd, https://github.com/jpdillingham/Soulseek.NET"

@@ -1,9 +1,13 @@
 > **This is the slskd build for [Aura Engine](https://github.com/ToxaDev/aura-engine).**
-> It differs from the official [slskd](https://github.com/slskd/slskd) in one line only: a file that is still downloading
-> is opened so that other programs may read it (`FileShare.Read` instead of `FileShare.None` in
-> `src/slskd/Transfers/Downloads/DownloadService.cs`), so a player can play it as it grows. Only slskd writes it.
-> Releases are built from the `aura` branch by `.github/workflows/aura-release.yml`. Licensed under AGPL-3.0, as the original.
-> All credit for slskd goes to its authors: https://github.com/slskd/slskd
+> It differs from the official [slskd](https://github.com/slskd/slskd) in two things:
+> - a file that is still downloading is opened so that other programs may read it (`FileShare.Read` instead of
+>   `FileShare.None` in `src/slskd/Transfers/Downloads/DownloadService.cs`), so a player can play it as it grows;
+> - it is built with [Soulseek.NET with connection limits](https://github.com/ToxaDev/Soulseek.NET/tree/aura/conn-limits)
+>   (tag `10.0.2-aura.1`): peers that only deliver search results no longer pile up open connections, so a popular
+>   search does not overflow a home router (options `soulseek.connection.limits.*`, on by default).
+> Releases are built from the `aura` branch by `.github/workflows/aura-release.yml`. Licensed under AGPL-3.0, as the original
+> (Soulseek.NET: GPL-3.0). All credit for slskd and Soulseek.NET goes to their authors: https://github.com/slskd/slskd,
+> https://github.com/jpdillingham/Soulseek.NET
 
 # slskd
 
